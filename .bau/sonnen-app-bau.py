@@ -12,7 +12,7 @@ h,n=re.subn(r'<link rel="stylesheet" href="https://fonts.googleapis[^>]*>\n<styl
 h,n=re.subn(r'<p>Nur für dich, nicht Teil.*?</p>','<p>Testversion, privat betrieben und ohne Werbung. Deine Angaben bleiben auf diesem Gerät. <a href="impressum.html">Impressum und Datenschutz</a></p>',h);assert n==1
 # Wetter direkt bei Open-Meteo holen
 i=h.index("const r=await C.callTool(");j=h.index("if(!Array.isArray(w)||w.length!==a.length)throw 0;")
-h=h[:i]+"const hs=fetch(SLF,{signal:AbortSignal.timeout(12000)}).then(x=>x.ok?x.json():null).catch(()=>null).then(x=>{const q=messung(x);if(q){WX.m=q;WX.ma=Date.now();if(akt)detail(akt);else start()}return x}),r=await fetch(u,{signal:AbortSignal.timeout(20000)}).then(x=>x.status>=500?fetch(u,{signal:AbortSignal.timeout(20000)}):x);if(!r.ok)throw{n:r.status,g:(await r.json().catch(()=>({}))).reason||''};const w=await r.json(),sl=await hs;"+h[j:]
+h=h[:i]+"AUT=0;const hs=autoHolen().then(()=>null),r=await fetch(u,{signal:AbortSignal.timeout(20000)}).then(x=>x.status>=500?fetch(u,{signal:AbortSignal.timeout(20000)}):x);if(!r.ok)throw{n:r.status,g:(await r.json().catch(()=>({}))).reason||''};const w=await r.json(),sl=await hs;"+h[j:]
 r("m=e?.code==='server_not_connected'?'Dafür muss der Konnektor Parallel Search verbunden sein.':'Das Wetter konnte nicht geladen werden. Bitte nochmals versuchen.';","m=navigator.onLine===false?'Du bist gerade ohne Internet.':e?.n===429?/daily/i.test(e.g)?'Der Wetterdienst ist über deine Verbindung für heute ausgeschöpft. Wechsle zwischen WLAN und Mobilfunk oder versuche es morgen wieder.':'Der Wetterdienst ist gerade überlastet. Bitte in ein paar Minuten nochmals.':'Der Wetterdienst antwortet gerade nicht. Bitte nochmals versuchen.';")
 # Speicher auf dem Gerät statt Datenbank
 i=h.index("(async()=>{const c=window.claude;if(!c?.use)return;");j=h.index("const neu=()=>{if(akt)detail(akt)")
@@ -21,7 +21,7 @@ h=h[:i]+"""{const K='sonne-daten',hol=()=>{try{return JSON.parse(localStorage.ge
  db={doc:p=>({set:async d=>{M[p]=JSON.parse(JSON.stringify(d));leg()},update:async d=>{M[p]={...M[p],...d};leg()},delete:async()=>{delete M[p];leg()},onSnapshot:f=>{const g=()=>f(snap(p));ohr.push(g);g()}}),collection:c=>({onSnapshot:f=>{const g=()=>f({docs:Object.keys(M).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),data:()=>M[k]}))});ohr.push(g);g()}})};
  C=true;$('holen').hidden=false;"""+h[j:]
 r("else if(!akt)start()}},()=>{})})();\n}</script></body></html>","""else if(!akt)start()}},()=>{});
- const bil=()=>fetch('bilder.json',{cache:'no-store'}).then(x=>x.ok?x.json():null).then(x=>x&&bilderNeu(x.c)).catch(()=>{});bil();document.addEventListener('visibilitychange',()=>{if(!document.hidden)bil()});
+ const bil=()=>fetch('bilder.json',{cache:'no-store'}).then(x=>x.ok?x.json():null).then(x=>x&&bilderNeu(x.c)).catch(()=>{});bil();autoHolen();document.addEventListener('visibilitychange',()=>{if(!document.hidden){bil();autoHolen()}});
  const alt=()=>Date.now()-new Date(WX.at)>36e5||versatz()!==0||!WX.o[0].n;if(alt())holen();const auto=()=>{if(!document.hidden&&alt()&&Date.now()-PROBE>3e5)holen()};document.addEventListener('visibilitychange',auto);setInterval(auto,6e5)}
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>""")
