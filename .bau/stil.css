@@ -23,7 +23,7 @@ a{color:inherit}a,button{-webkit-tap-highlight-color:transparent}button{font:700
 @keyframes naht{from{clip-path:inset(-40px 100% 0 0)}to{clip-path:inset(-40px 0 0 0)}}
 @keyframes nadel{from{transform:translateX(-20px)}25%{transform:translateX(25vw) translateY(-14px) rotate(6deg)}50%{transform:translateX(50vw)}75%{transform:translateX(75vw) translateY(-14px) rotate(6deg)}to{transform:translateX(106vw)}}
 @media(min-width:1000px){.titel{padding-top:44px}.titel h1{max-width:none;font-size:clamp(60px,5.900vw,86px)}.titel h1 span{display:block}.titel p{max-width:25em}.bild{margin-top:-140px}.kopf .titel{position:relative;z-index:2}}
-.fahne{cursor:pointer;transform-box:fill-box;transform-origin:0 50%;animation:wehen 5s ease-in-out infinite alternate}@keyframes wehen{from{transform:skewY(-2.500deg)}to{transform:skewY(2.500deg) scaleX(.97)}}
+.flagge{cursor:pointer}.schild{font:800 24px Gabarito,sans-serif;fill:#0f3a30;letter-spacing:.01em}.fahne{transform-box:fill-box;transform-origin:0 50%;animation:wehen 5s ease-in-out infinite alternate}@keyframes wehen{from{transform:skewY(-2.500deg)}to{transform:skewY(2.500deg) scaleX(.97)}}
 /* Weg */
 .leinen h2{color:var(--rot)}.weg{position:relative;margin-top:30px}.weg ol{list-style:none;margin:0;padding:0;position:relative}
 .weg li{padding-block:clamp(20px,3vw,34px)}.weg li>a{display:grid;grid-template-columns:clamp(128px,24vw,270px) minmax(0,1fr);gap:clamp(18px,4vw,54px);align-items:center;text-decoration:none;max-width:900px}
