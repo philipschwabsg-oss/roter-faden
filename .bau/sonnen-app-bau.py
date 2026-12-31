@@ -22,7 +22,7 @@ h=h[:i]+"""{const K='sonne-daten',hol=()=>{try{return JSON.parse(localStorage.ge
  db={doc:p=>({set:async d=>{M[p]=JSON.parse(JSON.stringify(d));leg()},update:async d=>{M[p]={...M[p],...d};leg()},delete:async()=>{delete M[p];leg()},onSnapshot:f=>{const g=()=>f(snap(p));ohr.push(g);g()}}),collection:c=>({onSnapshot:f=>{const g=()=>f({docs:Object.keys(M).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),data:()=>M[k]}))});ohr.push(g);g()}})};
  C=true;$('holen').hidden=false;"""+h[j:]
 r("else if(!akt)start()}},()=>{})})();\n}</script></body></html>","""else if(!akt)start()}},()=>{});
- const alt=()=>Date.now()-new Date(WX.at)>36e5||versatz()!==0;if(alt())holen();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&alt()&&Date.now()-PROBE>3e5)holen()})}
+ const alt=()=>Date.now()-new Date(WX.at)>36e5||versatz()!==0;if(alt())holen();const auto=()=>{if(!document.hidden&&alt()&&Date.now()-PROBE>3e5)holen()};document.addEventListener('visibilitychange',auto);setInterval(auto,6e5)}
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>""")
 r("Deine Angaben bleiben auf diesem Gerät. <a","Deine Angaben bleiben auf diesem Gerät. Tipp: Über das Menü des Browsers kannst du die App auf den Startbildschirm legen. <a")
