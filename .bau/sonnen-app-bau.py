@@ -12,7 +12,7 @@ h,n=re.subn(r'<link rel="stylesheet" href="https://fonts.googleapis[^>]*>\n<styl
 h,n=re.subn(r'<p>Nur für dich, nicht Teil.*?</p>','<p>Testversion, privat betrieben und ohne Werbung. Deine Angaben bleiben auf diesem Gerät. <a href="impressum.html">Impressum und Datenschutz</a></p>',h);assert n==1
 # Wetter direkt bei Open-Meteo holen
 i=h.index("const r=await C.callTool(");j=h.index("if(!Array.isArray(w)||w.length!==a.length)throw 0;")
-h=h[:i]+"const r=await fetch(u,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw 0;const w=await r.json();"+h[j:]
+h=h[:i]+"const[r,sl]=await Promise.all([fetch(u,{signal:AbortSignal.timeout(20000)}),fetch(SLF,{signal:AbortSignal.timeout(12000)}).then(x=>x.ok?x.json():null).catch(()=>null)]);if(!r.ok)throw 0;const w=await r.json();"+h[j:]
 r("if(!r.ok)throw 0;const w=await r.json();","if(!r.ok)throw{n:r.status,g:(await r.json().catch(()=>({}))).reason||''};const w=await r.json();")
 r("m=e?.code==='server_not_connected'?'Dafür muss der Konnektor Parallel Search verbunden sein.':'Das Wetter konnte nicht geladen werden. Bitte nochmals versuchen.';","m=navigator.onLine===false?'Du bist gerade ohne Internet.':e?.n===429?/daily/i.test(e.g)?'Der Wetterdienst ist über deine Verbindung für heute ausgeschöpft. Wechsle zwischen WLAN und Mobilfunk oder versuche es morgen wieder.':'Der Wetterdienst ist gerade überlastet. Bitte in ein paar Minuten nochmals.':'Der Wetterdienst antwortet gerade nicht. Bitte nochmals versuchen.';")
 # Speicher auf dem Gerät statt Datenbank
