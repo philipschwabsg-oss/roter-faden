@@ -549,7 +549,7 @@ const cm=x=>Math.round(x/5)*5,wert=(z,f)=>{if(WX.leih?.includes(z.id)&&(f==='d'|
 // Berechneter Schnee für Orte ohne Messstation: gewichtete Gerade Schnee zu Höhe aus den Stationen im Umkreis von 40 km (nahe und ähnlich hoch zählt mehr), daneben das Wettermodell.
 // Gegenprobe vom 1.1.2027 an 24 Stationen: bei 22 stimmt, ob mindestens 5 cm liegen. Mittlerer Fehler 13 cm.
 function rechne(z){const mo=modell(z),p=[];const dazu=(q,c)=>{const km=kmZu([0,q[1],q[2]],z.b,z.l);if(km<=40)p.push([Math.exp(-((km/18)**2)-((q[3]-z.h)/350)**2),q[3],c])};
- for(const k in SORT){const m=mess(k);if(m)dazu(SORT[k],m[0])}for(const k in AUTO){const m=AUM[k];if(m&&Date.now()-new Date(m[1])<1296e5)dazu(AUTO[k],m[0])}
+ for(const k in SORT){const m=mess(k);if(m)dazu(SORT[k],m[0])}for(const k in AUTO){const m=AUM[k];if(m&&Date.now()-new Date(m[1])<216e6)dazu(AUTO[k],m[0])}
  const g=p.reduce((a,x)=>a+x[0],0);let st=null;if(p.length>2&&g>.15){const mh=p.reduce((a,x)=>a+x[0]*x[1],0)/g,mc=p.reduce((a,x)=>a+x[0]*x[2],0)/g,v=p.reduce((a,x)=>a+x[0]*(x[1]-mh)**2,0)/g,s1=p.reduce((a,x)=>a+x[0]*(x[1]-mh)*(x[2]-mc),0)/g/(v+1500);st=Math.max(0,mc+Math.max(0,Math.min(.2,s1))*(z.h-mh))}
  if(st==null&&mo==null)return null;const a=st!=null&&st>=AB,b=mo!=null&&mo>=AB,ei=a&&b,uns=!ei&&(a||b)&&(st!=null&&mo!=null||mo==null&&st<20),c=ei?(st+mo)/2:Math.max(st||0,mo||0);return{art:'rech',st:st==null?null:Math.round(st),mo:mo==null?null:Math.round(mo),einig:ei,uns,vl:ei||b||a&&st>=10,ca:c>=AB?`ca. ${Math.max(5,cm(c))} cm`:'',zahl:Math.max(5,cm(c))}}
 // Täglich geprüfte Webcam-Bilder: Zeit, Name der Kamera falls anders, Befund (decke, flecken, kein). Gelten 26 Stunden und sagen nichts über die Menge.
@@ -660,7 +660,7 @@ let KM='sonne',SKG='ost',SKO='nah',SKQ='',SKA='',SKALLE=false,AUT=0,SKP=[];
 const STUFE=[[0,'Kein Schnee','--sk0'],[1,'1 bis 19 cm','--sk1'],[20,'20 bis 49 cm','--sk2'],[50,'50 bis 99 cm','--sk3'],[100,'ab 100 cm','--sk4']],stufe=c=>STUFE.filter(x=>c>=x[0]).pop();
 const OST={l0:8.72,l1:9.98,b0:46.73,b1:47.60},SCH={l0:5.92,l1:10.53,b0:45.79,b1:47.83},inOst=q=>q[1]>=OST.b0&&q[1]<=OST.b1&&q[2]>=OST.l0&&q[2]<=OST.l1;
 const ZIELVON=Object.fromEntries(Object.entries(STAT).map(([z,k])=>[k,z]));
-function orteSchnee(){const l=[];for(const k in SORT){const m=mess(k),q=SORT[k];if(m)l.push({k,q,cm:m[0],neu:m[1],wann:m[2],auto:false})}for(const k in AUTO){const m=AUM[k];if(m&&Date.now()-new Date(m[1])<936e5)l.push({k,q:AUTO[k],cm:m[0],neu:0,wann:m[1],auto:true})}
+function orteSchnee(){const l=[];for(const k in SORT){const m=mess(k),q=SORT[k];if(m)l.push({k,q,cm:m[0],neu:m[1],wann:m[2],auto:false})}for(const k in AUTO){const m=AUM[k];if(m&&Date.now()-new Date(m[1])<216e6)l.push({k,q:AUTO[k],cm:m[0],neu:0,wann:m[1],auto:true})}
  const[b,o]=HP();return l.map(x=>({...x,km:Math.round(kmZu([0,b,o],x.q[1],x.q[2])),z:ziele.find(z=>z.id===ZIELVON[x.k])}))}
 const SDAT='https://philipschwabsg-oss.github.io/roter-faden/sonnen-app/schnee.json';
 // schnee.json: Kopie der SLF-Werte auf unserer Seite, weil das SLF Abfragen aus dem Browser nicht zulässt. h: Handmessung [cm, neu, Zeit], a: automatisch [cm, Zeit]
