@@ -1,7 +1,8 @@
 // Holt dreimal am Tag die Schneehöhen von SLF (CC BY 4.0) und MeteoSchweiz sowie das Wetter für alle Schneeorte (Open-Meteo, CC BY 4.0)
 // und legt alles als sonnen-app/schnee.json ab.
 // h: Handmessung [cm, neu, Zeit], vierstellige Codes vom SLF, dreistellige von MeteoSchweiz. a: automatische Station [cm, Zeit]
-// w: {tag, o:{Ort:[heute, morgen]}}, je Tag [Grad um 9, 12, 15 Uhr, Wettercode 12 Uhr, Sonnenminuten 10 bis 16 Uhr, Schneehöhe Modell cm, Neuschnee 24 h cm]
+// w: {tag, o:{Ort:[heute, morgen]}}, je Tag [Grad um 9, 12, 15 Uhr, Wettercode 12 Uhr, Sonnenminuten 10 bis 16 Uhr, Schneehöhe Modell cm, Neuschnee 24 h cm,
+//    Sonne je Stunde 8 bis 18 Uhr (zehn Zeichen, Zehntel der Stunde, a heisst ganze Stunde), stärkste Böe 9 bis 17 Uhr km/h, Niederschlag 9 bis 17 Uhr mm]
 import {readFileSync, writeFileSync} from 'node:fs';
 const B = 'https://measurement-api.slf.ch/public/api/', D = 'sonnen-app/schnee.json', G = 'https://data.geo.admin.ch/ch.meteoschweiz.messwerte-';
 const {orte, auto} = JSON.parse(readFileSync('.bau/orte.json', 'utf8')), AUTO = new Set(auto), pause = s => new Promise(f => setTimeout(f, s * 1000));
@@ -19,8 +20,8 @@ await teil('Wetter der Schneeorte', async () => {
   const o = {}; let tag = '';
   for (let i = 0; i < orte.length; i += 90) {
     const l = orte.slice(i, i + 90); if (i) await pause(20);
-    const r = await hol(`https://api.open-meteo.com/v1/forecast?latitude=${l.map(x => x[1])}&longitude=${l.map(x => x[2])}&elevation=${l.map(x => x[3])}&hourly=temperature_2m,weather_code,sunshine_duration,snow_depth,snowfall&past_days=1&forecast_days=2&timezone=Europe%2FZurich`);
-    r.forEach((x, j) => { const y = x.hourly; tag = y.time[24].slice(0, 10); o[l[j][0]] = [1, 2].map(t => { const b = t * 24, T = k => Math.round(y.temperature_2m[b + k]), su = (A, v, n) => A.slice(b + v, b + n).reduce((p, q) => p + (+q || 0), 0); return [T(9), T(12), T(15), y.weather_code[b + 12] ?? 3, Math.round(su(y.sunshine_duration, 11, 17) / 60), Math.round((y.snow_depth[b + 12] || 0) * 100), Math.round(su(y.snowfall, -12, 12))] }) });
+    const r = await hol(`https://api.open-meteo.com/v1/forecast?latitude=${l.map(x => x[1])}&longitude=${l.map(x => x[2])}&elevation=${l.map(x => x[3])}&hourly=temperature_2m,weather_code,sunshine_duration,snow_depth,snowfall,wind_gusts_10m,precipitation&past_days=1&forecast_days=2&timezone=Europe%2FZurich`);
+    r.forEach((x, j) => { const y = x.hourly; tag = y.time[24].slice(0, 10); o[l[j][0]] = [1, 2].map(t => { const b = t * 24, T = k => Math.round(y.temperature_2m[b + k]), su = (A, v, n) => A.slice(b + v, b + n).reduce((p, q) => p + (+q || 0), 0); return [T(9), T(12), T(15), y.weather_code[b + 12] ?? 3, Math.round(su(y.sunshine_duration, 11, 17) / 60), Math.round((y.snow_depth[b + 12] || 0) * 100), Math.round(su(y.snowfall, -12, 12)), y.sunshine_duration.slice(b + 9, b + 19).map(v => Math.max(0, Math.min(10, Math.round((+v || 0) / 360))).toString(36)).join(''), Math.round(Math.max(...y.wind_gusts_10m.slice(b + 9, b + 18).map(v => +v || 0))), Math.round(su(y.precipitation, 10, 18) * 10) / 10] }) });
   }
   w = {tag, at: new Date().toISOString(), o};
 });
