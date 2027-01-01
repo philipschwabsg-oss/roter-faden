@@ -1,12 +1,14 @@
-# Jeden Morgen die Schneehöhen des SLF holen, weil das SLF Abfragen direkt aus dem Browser nicht zulässt.
+# Dreimal am Tag Schneehöhen (SLF, MeteoSchweiz) und Wetter der Schneeorte holen, weil das SLF Abfragen direkt aus dem Browser nicht zulässt.
 name: Schneehöhen holen
 on:
   schedule:
-    - cron: '43 7 * * *'
+    - cron: '13 6 * * *'
+    - cron: '43 9 * * *'
+    - cron: '43 15 * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/schnee.yml', '.bau/schnee-holen.mjs']
+    paths: ['.github/workflows/schnee.yml', '.bau/schnee-holen.mjs', '.bau/orte.json']
 permissions:
   contents: write
   pages: write
@@ -14,7 +16,7 @@ concurrency: schnee
 jobs:
   holen:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - run: node .bau/schnee-holen.mjs
@@ -23,7 +25,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sonnen-app/schnee.json
-          git commit -m "Sonnen-App: Schneehöhen vom SLF" || exit 0
+          git commit -m "Sonnen-App: Schneehöhen und Wetter" || exit 0
           git pull --rebase origin main
           git push origin HEAD:main
       - name: Webseite neu bauen
