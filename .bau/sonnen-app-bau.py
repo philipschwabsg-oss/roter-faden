@@ -5,7 +5,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)));h=open('quelle.html').read(
 def r(a,b,n=1):
     global h
     assert h.count(a)==n,(h.count(a),a[:90]);h=h.replace(a,b)
-U='https://philipschwabsg-oss.github.io/roter-faden/sonnen-app/';D='Raus aus dem Nebel: Die nächsten Ziele mit Sonne ab St. Gallen, mit Fahrzeit, Chance und Webcam.'
+U='https://amrotenfaden.ch/sonnen-app/';D='Raus aus dem Nebel: Die nächsten Ziele mit Sonne ab St. Gallen, mit Fahrzeit, Chance und Webcam.'
 h,n=re.subn(r'<meta name="claude:search"[^>]*>\n',f'<meta name="description" content="{D}"><meta name="theme-color" content="#1b6ca6"><link rel="canonical" href="{U}"><meta property="og:type" content="website"><meta property="og:locale" content="de_CH"><meta property="og:url" content="{U}"><meta property="og:title" content="Sonnen-App: Wo scheint die Sonne?"><meta property="og:description" content="{D}"><meta property="og:image" content="{U}teilen.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">\n',h);assert n==1
 r('<title>Sonnen-App</title>','<title>Sonnen-App: Wo scheint die Sonne?</title>')
 h,n=re.subn(r'<link rel="stylesheet" href="https://fonts.googleapis[^>]*>\n<style>\n','<style>\n'+''.join(f'@font-face{{font-family:Overpass;font-weight:{w};font-display:swap;src:url(fonts/overpass-latin-{w}-normal.woff2) format("woff2")}}\n' for w in(400,600,800)),h);assert n==1

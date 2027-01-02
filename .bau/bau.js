@@ -18,7 +18,7 @@ const weg=G.map((g,i)=>`<li id="g-${g.id}"><a href="#${g.id}">${rahmen(g)}<span 
 const css=fs.readFileSync('stil.css','utf8'),js=fs.readFileSync('seite.js','utf8');
 // Geschütztes Leerzeichen, damit «St. Gallen» und Daten nie auf zwei Zeilen fallen
 const fest=h=>h.replace(/<body>[^]*/,b=>b.replace(/St\. (Gall)/g,'St.\u00a0$1').replace(/(\d\.) (Januar|April|Dezember|Jahrhundert)/g,'$1\u00a0$2'));
-const URL_='https://philipschwabsg-oss.github.io/roter-faden/';
+const URL_='https://amrotenfaden.ch/';
 const kopf=(ti,p)=>`<link rel="canonical" href="${URL_}${p}"><meta property="og:title" content="${ti}"><meta property="og:type" content="website"><meta property="og:locale" content="de_CH"><meta property="og:url" content="${URL_}${p}"><link rel="apple-touch-icon" href="icon-180.png"><meta property="og:image" content="${URL_}teilen.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${ti}"><meta property="og:description" content="Kurze Videos über Gallus, Bratwurst, Stickerei und den ältesten Fussballclub der Schweiz."><meta name="twitter:card" content="summary_large_image">`;
 const html=`<!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><title>Am roten Faden</title>
