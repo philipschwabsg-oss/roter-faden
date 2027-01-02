@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /.bau/
+
+Sitemap: https://amrotenfaden.ch/sitemap.xml
